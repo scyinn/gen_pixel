@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gen_pixel · 像素画生成器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▦</span>
+      <h1>gen_pixel</h1>
+    </div>
+    <p class="tagline">在浏览器里画像素 · 一键导出 PNG</p>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-area">
+      <div id="grid" class="grid" aria-label="像素画布"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-block">
+        <h2>颜色</h2>
+        <input type="color" id="colorPicker" value="#22d3ee" />
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="panel-block">
+        <h2>工具</h2>
+        <div class="tools">
+          <button class="tool active" data-tool="pen" id="toolPen">✏️ 画笔</button>
+          <button class="tool" data-tool="eraser" id="toolEraser">🧽 橡皮</button>
+          <button class="tool" data-tool="fill" id="toolFill">🪣 填充</button>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <h2>网格尺寸</h2>
+        <div class="size-row">
+          <label>边长 <span id="sizeLabel">16</span></label>
+          <input type="range" id="sizeRange" min="8" max="48" step="1" value="16" />
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="showGrid" checked /> 显示网格线
+        </label>
+      </div>
+
+      <div class="panel-block actions">
+        <button id="clearBtn" class="btn ghost">清空画布</button>
+        <button id="exportBtn" class="btn primary">导出 PNG</button>
+      </div>
+
+      <p class="hint">提示：在画布上按住鼠标拖动可连续绘制。</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>gen_pixel</span> · 一个纯前端的像素画生成器
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
